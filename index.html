@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cafe Andino S.A.S</title>
+</head>
+<body style="background-color:#f0f0f0; font-family: Arial;">
+
+<script>
+    
+let supervisor = prompt("nombre del supervisor:");
+let tipoCafe = parseInt(prompt("tipo de cafe procesado (1 al 5):\n1. cafe suave tradicional\n2. cafe intenso\n3. cafe exportacion\n4. cafe organico\n5. cafe premium especial"));
+
+let tipoTexto = "";
+let costoKg = 0;
+
+switch (tipoCafe) {
+  case 1:
+    tipoTexto = "cafe suave tradicional";
+    costoKg = 8000;
+    break;
+  case 2:
+    tipoTexto = "cafe intenso";
+    costoKg = 9000;
+    break;
+  case 3:
+    tipoTexto = "cafe exportacion";
+    costoKg = 12000;
+    break;
+  case 4:
+    tipoTexto = "cafe organico";
+    costoKg = 13500;
+    break;
+  case 5:
+    tipoTexto = "cafe premium especial";
+    costoKg = 15000;
+    break;
+  default:
+    tipoTexto = "tipo de cafe no valido";
+}
+
+let lotes = [];
+let continuar = true;
+
+while (continuar) {
+  let kilos = parseInt(prompt("cantidad de kilos procesados:"));
+  let defecto = parseInt(prompt("porcentaje defectuoso:"));
+  let calidad = "";
+
+  if (defecto < 2) {
+    calidad = "calidad excelente";
+  } else if (defecto < 5) {
+    calidad = "buena calidad";
+  } else if (defecto < 8) {
+    calidad = "aceptable";
+  } else if (defecto < 10) {
+    calidad = "deficiente";
+  } else {
+    calidad = "rechazado";
+  }
+
+  let costo = kilos * costoKg;
+  lotes.push({ kilos, defecto, calidad, costo });
+
+  let resp = prompt("¿desea ingresar otro lote? (si/no):");
+  if (resp.toLowerCase() !== "si") {
+    continuar = false;
+  }
+}
+
+// calculos totales
+let totalKilos = 0;
+let totalDefectuosos = 0;
+let costoTotal = 0;
+
+for (let i = 0; i < lotes.length; i++) {
+  totalKilos += lotes[i].kilos;
+  totalDefectuosos += (lotes[i].kilos * lotes[i].defecto) / 100;
+  costoTotal += lotes[i].costo;
+}
+
+let porcentajeTotal = (totalDefectuosos / totalKilos) * 100;
+
+// --- salida con cuadro centrado y rayas ---
+document.write("<div style='display:flex; justify-content:center; align-items:center; height:100vh;'>");
+document.write("<div style='width:500px; background-color:white; border:3px solid #555; border-radius:12px; padding:20px 30px; box-shadow:0 0 15px rgba(0,0,0,0.2);'>");
+
+document.write("<h2 style='text-align:center; text-transform:uppercase; border-bottom:2px solid #333; padding-bottom:10px;'>reporte de produccion</h2>");
+document.write("<p><b>Supervisor:</b> " + supervisor + "</p>");
+document.write("<p><b>Tipo de cafe:</b> " + tipoTexto + "</p>");
+document.write("<hr style='border:1px dashed #999;'>");
+
+for (let i = 0; i < lotes.length; i++) {
+  document.write("<p><b>Lote " + (i + 1) + ":</b> " +
+  lotes[i].kilos + " kg | " +
+  lotes[i].defecto + "% defectuoso | " +
+  lotes[i].calidad + " | costo: $" + lotes[i].costo.toLocaleString() + "</p>");
+  if (i < lotes.length - 1) {
+    document.write("<hr style='border:0.5px dashed #ccc;'>");
+  }
+}
+
+document.write("<hr style='border:2px solid #333; margin-top:15px; margin-bottom:15px;'>");
+
+document.write("<p><b>Total procesado:</b> " + totalKilos + " kg</p>");
+document.write("<p><b>Total defectuoso:</b> " + totalDefectuosos.toFixed(1) + " kg</p>");
+document.write("<p><b>Porcentaje total defectuoso:</b> " + porcentajeTotal.toFixed(1) + "%</p>");
+document.write("<p><b>Costo total:</b> $" + costoTotal.toLocaleString() + "</p>");
+
+document.write("<hr style='border-top:2px dashed #666; margin-top:15px;'>");
+document.write("<p style='text-align:center; font-size:13px; color:#555;'>Cafe Andino S.A.S ©</p>");
+document.write("</div></div>");
+</script>
+
+</body>
+</html>
